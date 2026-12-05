@@ -12,12 +12,17 @@ html:focus-within { scroll-behavior: smooth; }
 [data-contrast="true"] .module-panel, [data-contrast="true"] .workspace-sidebar, [data-contrast="true"] .discovery-card, [data-contrast="true"] .experience-card { border: 2px solid #222; }
 [data-contrast="true"] :focus-visible { outline: 4px solid #b00020 !important; }
 [data-theme="dark"] body { background: var(--background); color: var(--text); }
-[data-theme="dark"] :is(.site-header, .site-footer, .intro-strip, .module-panel, .dashboard-panel, .workspace-sidebar, .journey-stat, .discovery-card, .experience-card, .auth-layout, .dialog, .toast, .story-badge) { background: var(--surface); color: var(--text); border-color: #51645b; }
-[data-theme="dark"] :is(.workspace-content h1, .module-heading h1, .module-panel h1, .module-panel h2, .module-panel h3, .section-heading h2, .story-copy h2, .auth-heading h1, .discovery-card h2, .card-body h3, .form-field label, .role-field legend, .module-panel label:not(.checkbox-label), .checkbox-label, .navigation > a) { color: var(--text); }
-[data-theme="dark"] :is(.module-panel input:not([type="radio"]):not([type="checkbox"]), .module-panel select, .module-panel textarea, .form-field input, .toolbar-actions select) { background: #16231f; color: var(--text); border-color: #8da597; }
+[data-theme="dark"] :is(.site-header, .site-footer, .intro-strip, .module-panel, .dashboard-panel, .workspace-sidebar, .journey-stat, .discovery-card, .experience-card, .auth-layout, .dialog, .toast, .story-badge, .search-box, .destination-tile, .category-tile, .info-card, .testimonial-grid blockquote) { background: var(--surface); color: var(--text); border-color: #51645b; }
+[data-theme="dark"] :is(.section-soft, .newsletter-section) { background: #1b2b25; }
+[data-theme="dark"] :is(.workspace-content h1, .dashboard-main h1, .module-heading h1, .module-panel h1, .module-panel h2, .module-panel h3, .dashboard-panel h2, .section-heading h2, .story-copy h2, .auth-heading h1, .discovery-card h2, .card-body h3, .search-intro h2, .steps-grid h3, .info-card h3, .newsletter-inner h2, .search-fields label, .newsletter-inner label, .form-field label, .role-field legend, .module-panel label:not(.checkbox-label), .checkbox-label, .navigation > a, .testimonial-grid blockquote p) { color: var(--text); }
+[data-theme="dark"] :is(.module-panel input:not([type="radio"]):not([type="checkbox"]), .module-panel select, .module-panel textarea, .form-field input, .toolbar-actions select, .search-fields input, .search-fields select, .newsletter-fields input) { background: #16231f; color: var(--text); border-color: #8da597; }
 [data-theme="dark"] :is(.button-primary, .brand-icon) { background: #a9deb0; color: #10251a; }
 [data-theme="dark"] .button-primary:hover:not(:disabled) { background: #cff0d4; color: #10251a; }
 [data-theme="dark"] :is(.booking-tabs button, .saved-actions button, .item-actions button, .view-toggle button) { background: #16231f; color: var(--text); border-color: #8da597; }
+[data-theme="dark"] :is(.image-tag, .button-light, .skip-link) { background: #eef7ef; color: #174027; }
+[data-theme="dark"] .principle-icon { background: #365044; color: #d7f0dd; }
+[data-theme="dark"] :is(.card-category, .footer-bottom, .password-toggle) { color: var(--muted); }
+[data-theme="dark"] :is(.field-error, .form-error, .toast-error) { color: #ffb4a9; }
 [data-theme="dark"] :is(.booking-tabs button[aria-pressed="true"], .view-toggle button[aria-pressed="true"], .role-option input:checked + span, .demo-notice, .translation-notice) { background: #365044; color: #fff; }
 [data-theme="dark"] :is(.card-facts, .detail-facts, .workspace-sidebar nav a, .role-option > span) { color: #d2e6d6; }
 [data-theme="dark"] .navigation.is-open { background: var(--surface); }

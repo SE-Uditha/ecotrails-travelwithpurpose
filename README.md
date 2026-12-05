@@ -20,6 +20,8 @@ No build, database, or backend is required. An internet connection loads Google 
 - In **My Journeys**, manage simulated bookings and passes, save interests, view recommendations and review completed demo bookings. The built-in traveller receives sample data once, without replacing existing records.
 - Sign in as a provider and complete the fictional provider profile. Approval is immediate and simulated. Create and publish experiences with future dates and optional HTTPS image URLs; published listings appear in discovery on the same browser and origin. Manage booking statuses, review responses, sustainability information, charts and simulated payouts. The built-in provider receives one sample listing and two sample bookings once.
 - In **Voyager**, create a trip, add suggested or booked activities, set days and reorder them. The map shows approximate locations and straight-line route segments. Travel emissions use illustrative kg CO₂e per person-km factors: walking 0, cycling 0, public transport 0.06 and private vehicle 0.17. Results are educational estimates, not road distances or verified carbon assessments.
+- In **Settings**, choose a forest, ocean, mountain or dark theme; adjust text size, contrast, motion and link underlining; and select English, Sinhala or Tamil. Navigation and selected common labels are translated, while other content remains in English.
+- Signed-in users can save a fictional profile, choose optional in-page notification and simulated payment preferences, manage passes, export their demo data as JSON or reset ETCP demo data. Profile email addresses must use the reserved `.invalid` domain; do not upload personal photographs.
 - Form validation, password visibility, mobile navigation, notifications and sign-out confirmation are interactive.
 
 This is a **prototype, not a secure authentication system**. Demo passwords are public and are not stored in localStorage. Never enter real passwords or personal information. Fictional aliases, roles, demo sessions, booking drafts, bookings, wishlists and subscriptions are stored in localStorage. Browser storage can be inspected or changed, so role restrictions are purely illustrative. Checkout never requests card details; all payment methods and statuses are simulated.
@@ -28,14 +30,23 @@ Earlier prototype accounts used email and password hashes. They are not compatib
 
 Experience listings, photographs, providers, reviews, environmental estimates and ratings are illustrative, not verified claims or real feedback. Maps show approximate locations. Bookings, cancellations, provider approval, pass subscriptions, payments, payouts and confirmation are simulations; they do not reserve services, issue refunds or transfer money. Provider-created bookings begin pending; past confirmed bookings are treated as completed. Provider dashboards show only their own records; listing views are browser-local visits. Existing booking details remain available after a listing is unpublished or deleted.
 
+## Verification and limitations
+
+The prototype has had targeted browser and static checks, not a complete device, accessibility or usability evaluation. See [TEST_PLAN.md](TEST_PLAN.md) for executed results and untested cases, and [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md) for coverage and limitations. The blank [USABILITY_TESTING_FORM.md](USABILITY_TESTING_FORM.md) is for real participants; no participant results have been fabricated. The accessibility options are not a claim of WCAG compliance.
+
+Data and settings are local to the browser and origin, can be edited or lost when storage is cleared, and are not synchronized between devices. The reset action removes the prototype's current ETCP storage keys, not unrelated keys or legacy account data. JSON export includes the current demo alias's associated records, not a server backup. External photographs, fonts, icons, maps and charts require internet access; the site includes a photograph fallback and Voyager offers list-based planning if its map is unavailable. Actual print/download behavior, offline conditions and responsive layouts need further manual testing across browsers and devices.
+
 ## Project structure
 
 - `index.html`, `login.html`, `register.html` — homepage and demonstration account pages.
 - `traveller-dashboard.html`, `provider-dashboard.html` — role-specific demo dashboards.
+- `voyager.html`, `settings.html`, `privacy.html` — itinerary planning, personalization and demonstration privacy information.
 - `discover.html`, `experience.html`, `booking.html`, `checkout.html`, `confirmation.html`, `eco-passes.html` — discovery and simulated booking/pass flows.
 - `assets/css/styles.css` — shared design system and responsive layouts.
 - `assets/css/discovery.css` — discovery module layouts using the shared design tokens.
 - `assets/css/journeys.css` — responsive dashboard and itinerary layouts.
+- `assets/css/personalization.css`, `assets/js/personalization.js` — shared themes, language and accessibility preferences.
+- `assets/js/settings.js` — profile, notification, payment, subscription, export and reset controls.
 - `assets/js/components.js` — shared navigation, footer, sidebar factory, notifications and dialogs.
 - `assets/js/auth.js` — local demonstration account and validation logic.
 - `assets/js/journeys.js`, `assets/js/provider.js`, `assets/js/voyager.js` — traveller dashboard, provider management and itinerary planning.

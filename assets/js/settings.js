@@ -25,7 +25,7 @@
     document.getElementById("language-select").value = s.language;
     ["contrast", "motion", "underline"].forEach(function (name) { document.getElementById(name).checked = s[name]; });
     document.getElementById("font-size").textContent = s.font + "%";
-    document.getElementById("font-decrease").disabled = s.font <= 100;
+    document.getElementById("font-decrease").disabled = s.font <= 80;
     document.getElementById("font-increase").disabled = s.font >= 130;
   }
   function updateDisplay(values) {
@@ -34,7 +34,7 @@
   document.getElementById("theme").addEventListener("change", function (event) { updateDisplay({ theme: event.target.value }); });
   document.getElementById("language-select").addEventListener("change", function (event) { updateDisplay({ language: event.target.value }); });
   ["contrast", "motion", "underline"].forEach(function (name) { document.getElementById(name).addEventListener("change", function (event) { const values = {}; values[name] = event.target.checked; updateDisplay(values); }); });
-  document.getElementById("font-decrease").addEventListener("click", function () { updateDisplay({ font: Math.max(100, ETCPDisplay.get().font - 10) }); });
+  document.getElementById("font-decrease").addEventListener("click", function () { updateDisplay({ font: Math.max(80, ETCPDisplay.get().font - 10) }); });
   document.getElementById("font-increase").addEventListener("click", function () { updateDisplay({ font: Math.min(130, ETCPDisplay.get().font + 10) }); });
   document.getElementById("reset-accessibility").addEventListener("click", function () { if (updateDisplay({ font: 100, contrast: false, motion: false, underline: false })) ETCP.toast("Accessibility settings reset."); });
   syncDisplay();

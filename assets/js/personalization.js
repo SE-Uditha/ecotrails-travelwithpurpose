@@ -25,7 +25,7 @@
     if (!stored || Array.isArray(stored) || typeof stored !== "object") throw new Error("Display preferences are invalid.");
     settings.theme = ["forest", "ocean", "mountain", "dark"].includes(stored.theme) ? stored.theme : defaults.theme;
     settings.language = ["en", "si", "ta"].includes(stored.language) ? stored.language : defaults.language;
-    settings.font = [100, 110, 120, 130].includes(stored.font) ? stored.font : defaults.font;
+    settings.font = [80, 90, 100, 110, 120, 130].includes(stored.font) ? stored.font : defaults.font;
     ["contrast", "motion", "underline"].forEach(function (name) { settings[name] = stored[name] === true; });
   } catch (error) { storageFailure = error; console.error("Unable to read display preferences:", error); }
   const originals = new WeakMap();
