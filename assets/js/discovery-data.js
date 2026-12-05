@@ -8,6 +8,48 @@
     "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80",
     "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80"
   ];
+  const sriLankaPhotos = {
+    "Ella": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Nine_arch_bridge%2C_Ella%2C_Sri_lanka.jpg/1280px-Nine_arch_bridge%2C_Ella%2C_Sri_lanka.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Nine_Arch_Bridge_in_Ella.jpg/1280px-Nine_Arch_Bridge_in_Ella.jpg"
+    ],
+    "Sinharaja": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Sinharaja_Forest_waterfall3.JPG/960px-Sinharaja_Forest_waterfall3.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b5/Tree_canopy_in_Sinharaja.JPG"
+    ],
+    "Yala": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Elephant_Herd_Yala_National_Park.jpg/1280px-Elephant_Herd_Yala_National_Park.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Yala_Beach.jpg/1280px-Yala_Beach.jpg"
+    ],
+    "Udawalawe": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/A_herd_of_spotted_deers_spotted_with_a_beautiful_Asian_elephant_near_the_Udawalawe_reservoir%2C_in_Sri_Lanka.jpg/960px-A_herd_of_spotted_deers_spotted_with_a_beautiful_Asian_elephant_near_the_Udawalawe_reservoir%2C_in_Sri_Lanka.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Sri_Lankan_elephant%2C_Udawalawe_NP_2.jpg/960px-Sri_Lankan_elephant%2C_Udawalawe_NP_2.jpg"
+    ],
+    "Knuckles Mountain Range": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Knuckles_mountains_range.jpg/1280px-Knuckles_mountains_range.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Knuckles_Forest%2C_Sri_lanka.jpg/1280px-Knuckles_Forest%2C_Sri_lanka.jpg"
+    ],
+    "Kandy": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Sri_Lanka%2C_Kandy_lake.jpg/1280px-Sri_Lanka%2C_Kandy_lake.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a5/Kandy_Lake%2C_Sri_Lanka.jpg"
+    ],
+    "Bentota": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Sri_Lanka%2C_Bentota%2C_beach_%282%29.JPG/1280px-Sri_Lanka%2C_Bentota%2C_beach_%282%29.JPG",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Bentota_Beach_-_panoramio.jpg/1280px-Bentota_Beach_-_panoramio.jpg"
+    ],
+    "Galle": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Lighthouse_Galle%2C_Sri_Lanka.jpg/1280px-Lighthouse_Galle%2C_Sri_Lanka.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Galle-Phare_%282%29.jpg/960px-Galle-Phare_%282%29.jpg"
+    ],
+    "Mirissa": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Mirissa-Plage_%283%29.jpg/1280px-Mirissa-Plage_%283%29.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Mirissa%2C_Sri_Lanka_-_panoramio.jpg/1280px-Mirissa%2C_Sri_Lanka_-_panoramio.jpg"
+    ],
+    "Horton Plains": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Sri_Lanka%2C_Horton_Plains_Landscape.jpg/1280px-Sri_Lanka%2C_Horton_Plains_Landscape.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Horton_plains%2C_Sri_Lanka.jpg/960px-Horton_plains%2C_Sri_Lanka.jpg"
+    ]
+  };
   const rows = [
     ["ella-trail", "Ella highlands walking trail", "Ella", "Sri Lanka", "Hiking", 35, 4, 10, 4.7, 4.8, 6.8667, 81.0466, "Highland Pathways", 0, 3.2, "Explore tea country and hillside paths with a fictional local guide."],
     ["sinharaja-birds", "Sinharaja rainforest birdwatching", "Sinharaja", "Sri Lanka", "Birdwatching", 48, 5, 8, 4.9, 4.7, 6.4167, 80.5000, "Rainforest Roots", 1, 4.1, "Imagine spotting endemic birds on a quiet rainforest walk."],
@@ -40,11 +82,12 @@
     return dates;
   }
   const experiences = rows.map(function (row, index) {
+    const gallery = row[3] === "Sri Lanka" ? sriLankaPhotos[row[2]] : [photos[row[13]], photos[(row[13] + 1) % photos.length], photos[(row[13] + 3) % photos.length]];
     return {
       id: row[0], title: row[1], destination: row[2], country: row[3], category: row[4],
       price: row[5], duration: row[6], maxParticipants: row[7], sustainability: row[8],
-      rating: row[9], lat: row[10], lng: row[11], provider: row[12], image: photos[row[13]],
-      gallery: [photos[row[13]], photos[(row[13] + 1) % photos.length], photos[(row[13] + 3) % photos.length]],
+      rating: row[9], lat: row[10], lng: row[11], provider: row[12], image: gallery[0],
+      gallery: gallery.slice(),
       impact: row[14], description: row[15], dates: availableDates(index),
       practices: ["Small-group activities", "Leave-no-trace guidance", "Support for local communities"],
       facilities: ["Fictional local guide", "Safety briefing", "Meeting point shared in the demonstration"],

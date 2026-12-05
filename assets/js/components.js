@@ -167,7 +167,7 @@
     if (!root) return;
     root.innerHTML = '<footer class="site-footer"><div class="container"><div class="footer-grid">' +
       '<div><a class="brand footer-brand" href="index.html" aria-label="ETCP home"><span class="brand-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span><span class="brand-name">ETCP<small>TRAVEL WITH PURPOSE</small></span></a><p>Thoughtful travel for a more beautiful world. Discover the extraordinary, responsibly.</p></div>' +
-      '<div><h2>EXPLORE</h2><a href="discover.html">Discover</a><a href="index.html#destinations">Destinations</a><a href="eco-passes.html">Eco-Passes</a><a href="index.html#our-story">Our approach</a></div>' +
+      '<div><h2>EXPLORE</h2><a href="discover.html">Discover</a><a href="index.html#destinations">Destinations</a><a href="eco-passes.html">Eco-Passes</a><a href="index.html#our-story">Our approach</a><a href="photo-credits.html">Photo credits</a></div>' +
       '<div><h2>YOUR ACCOUNT</h2><a href="login.html">Traveller sign in</a><a href="login.html?role=provider">Provider sign in</a><a href="register.html?role=provider">Become a provider</a><a href="traveller-dashboard.html">My journeys</a><a href="settings.html">Settings</a><a href="privacy.html">Privacy</a></div>' +
       '<div><h2>ABOUT THIS PROTOTYPE</h2><p>Made for curious travellers, from Sri Lanka to the world. All bookings, payments and subscriptions are simulations.</p></div></div>' +
       '<div class="footer-bottom"><span>&copy; ' + new Date().getFullYear() + ' Eco-Tourism Cloud Platform. Prototype Version 1.</span><span>Made with care for our planet <i class="fa-solid fa-heart" aria-hidden="true"></i></span></div></div></footer>';

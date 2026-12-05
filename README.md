@@ -28,7 +28,7 @@ This is a **prototype, not a secure authentication system**. Demo passwords are 
 
 Earlier prototype accounts used email and password hashes. They are not compatible with this demonstration-only account system and are not accessed or deleted automatically. To remove old data, clear this site's browser storage; this also removes any new demo accounts and session.
 
-Experience listings, photographs, providers, reviews, environmental estimates and ratings are illustrative, not verified claims or real feedback. Maps show approximate locations. Bookings, cancellations, provider approval, pass subscriptions, payments, payouts and confirmation are simulations; they do not reserve services, issue refunds or transfer money. Provider-created bookings begin pending; past confirmed bookings are treated as completed. Provider dashboards show only their own records; listing views are browser-local visits. Existing booking details remain available after a listing is unpublished or deleted.
+Experience listings, providers, reviews, environmental estimates and ratings are illustrative, not verified claims or real feedback. Sri Lankan sample listings use photographs of their named destinations, not necessarily the fictional activities; international and provider images may be illustrative. Maps show approximate locations. Bookings, cancellations, provider approval, pass subscriptions, payments, payouts and confirmation are simulations; they do not reserve services, issue refunds or transfer money. Provider-created bookings begin pending; past confirmed bookings are treated as completed. Provider dashboards show only their own records; listing views are browser-local visits. Existing booking details remain available after a listing is unpublished or deleted.
 
 ## Verification and limitations
 
@@ -40,7 +40,7 @@ Data and settings are local to the browser and origin, can be edited or lost whe
 
 - `index.html`, `login.html`, `register.html` — homepage and demonstration account pages.
 - `traveller-dashboard.html`, `provider-dashboard.html` — role-specific demo dashboards.
-- `voyager.html`, `settings.html`, `privacy.html` — itinerary planning, personalization and demonstration privacy information.
+- `voyager.html`, `settings.html`, `privacy.html`, `photo-credits.html` — itinerary planning, personalization, demonstration privacy information and photography credits.
 - `discover.html`, `experience.html`, `booking.html`, `checkout.html`, `confirmation.html`, `eco-passes.html` — discovery and simulated booking/pass flows.
 - `assets/css/styles.css` — shared design system and responsive layouts.
 - `assets/css/discovery.css` — discovery module layouts using the shared design tokens.
@@ -56,4 +56,4 @@ Data and settings are local to the browser and origin, can be edited or lost whe
 
 ## Photography and external libraries
 
-The sample photographs are served by [Unsplash](https://unsplash.com/license), which permits free use under its license. They remain subject to that license and may require an internet connection. Photos are illustrative and may not depict the listed destinations. Providers must use images they have permission to use. This prototype uses [Google Fonts](https://fonts.google.com/) (Inter and Poppins), [Font Awesome Free](https://fontawesome.com/license/free), [Chart.js](https://www.chartjs.org/), [Leaflet](https://leafletjs.com/) and [OpenStreetMap](https://www.openstreetmap.org/copyright). Maps require internet access; Voyager still supports list-based planning when the map cannot load.
+Sri Lankan destination photographs are hosted by Wikimedia Commons and credited individually with their Creative Commons licenses on [photo-credits.html](photo-credits.html); they are resized and may be cropped in the layout. Other illustrative photographs are served by [Unsplash](https://unsplash.com/license). External images require internet access and use a local fallback on failure. Providers must use images they have permission to use. This prototype uses [Google Fonts](https://fonts.google.com/) (Inter and Poppins), [Font Awesome Free](https://fontawesome.com/license/free), [Chart.js](https://www.chartjs.org/), [Leaflet](https://leafletjs.com/) and [OpenStreetMap](https://www.openstreetmap.org/copyright). Maps require internet access; Voyager still supports list-based planning when the map cannot load.
