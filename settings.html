@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1b5e20">
+  <title>Settings | Eco-Tourism Cloud Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"><link rel="stylesheet" href="assets/css/styles.css"><link rel="stylesheet" href="assets/css/discovery.css"><link rel="stylesheet" href="assets/css/journeys.css"><link rel="stylesheet" href="assets/css/personalization.css">
+  <script src="assets/js/personalization.js" defer></script><script src="assets/js/components.js" defer></script><script src="assets/js/discovery-data.js" defer></script><script src="assets/js/discovery-common.js" defer></script><script src="assets/js/settings.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a><div data-site-header></div>
+  <main id="main" class="dashboard-main"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span aria-current="page">Settings</span></nav>
+    <div class="workspace-layout"><aside class="workspace-sidebar"><nav aria-label="Settings sections"><a href="#profile">Personal profile</a><a href="#appearance">Environmental themes</a><a href="#language">Language preferences</a><a href="#accessibility">Accessibility</a><a href="#notifications">Notification preferences</a><a href="#payment">Payment preferences</a><a href="#subscriptions">Subscription management</a><a href="#privacy">Data and privacy</a></nav></aside>
+      <div class="workspace-content"><span class="eyebrow"><span></span> PERSONALIZE YOUR EXPERIENCE</span><h1>Settings</h1><p>Display settings apply across this browser. Profile, notification and payment preferences belong to the signed-in demo alias.</p>
+        <section class="module-panel settings-section" id="profile"><h2>Personal profile</h2><p>Use fictional details only. Do not enter real names, email addresses or personal photographs. The email must use the reserved <strong>.invalid</strong> domain.</p><div id="profile-access"></div><form id="profile-form" hidden>
+          <div class="settings-grid"><label>Fictional full name<input name="fullName" maxlength="80" autocomplete="off"></label><label>Fictional email<input name="email" type="email" maxlength="120" autocomplete="off" placeholder="traveller@example.invalid"></label><label>Country<input name="country" maxlength="80" autocomplete="off"></label></div>
+          <fieldset><legend>Preferred activities</legend><div class="interest-grid" id="profile-activities"></div></fieldset><label>Travel interests<textarea name="interests" rows="3" maxlength="500" placeholder="Fictional interests only"></textarea></label>
+          <label>Fictional profile image (PNG, JPEG or WebP, max 300 KB)<input type="file" id="profile-image" accept="image/png,image/jpeg,image/webp"></label><img id="profile-preview" class="profile-preview" src="assets/images/nature-fallback.svg" alt="Fictional profile image preview"><button type="button" class="button button-outline button-small" id="remove-image">Remove image</button>
+          <p id="profile-error" class="field-error" role="alert"></p><button class="button button-primary" type="submit">Save profile</button>
+        </form></section>
+        <section class="module-panel settings-section" id="appearance"><h2>Environmental themes</h2><label>Theme<select id="theme"><option value="forest">Forest theme</option><option value="ocean">Ocean theme</option><option value="mountain">Mountain theme</option><option value="dark">Dark theme</option></select></label></section>
+        <section class="module-panel settings-section" id="language"><h2>Language preferences</h2><label>Language / භාෂාව / மொழி<select id="language-select"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select></label><p>Navigation, major labels and selected common buttons are translated. Listings, descriptions, form instructions and other content may remain in English.</p></section>
+        <section class="module-panel settings-section" id="accessibility"><h2>Accessibility</h2><p>Keyboard navigation and visible focus indicators are always enabled. These options support accessibility but are not a formal WCAG compliance claim.</p><div class="settings-options"><button type="button" class="button button-outline button-small" id="font-decrease">Decrease font size</button><span id="font-size" aria-live="polite"></span><button type="button" class="button button-outline button-small" id="font-increase">Increase font size</button></div><div class="interest-grid"><label><input id="contrast" type="checkbox"> High contrast mode</label><label><input id="motion" type="checkbox"> Reduced motion</label><label><input id="underline" type="checkbox"> Underline links</label></div><button type="button" class="button button-outline" id="reset-accessibility">Reset accessibility settings</button></section>
+        <section class="module-panel settings-section" id="notifications"><h2>Notification preferences</h2><p>These controls affect optional in-page demo notifications only. Essential action confirmations and errors are always shown; nothing is sent externally.</p><div id="notification-content"></div></section>
+        <section class="module-panel settings-section" id="payment"><h2>Payment preferences</h2><p>Choose a default simulated payment method for checkout. No real card or financial details are requested or stored.</p><div id="payment-content"></div></section>
+        <section class="module-panel settings-section" id="subscriptions"><h2>Subscription management</h2><div id="subscription-content"></div></section>
+        <section class="module-panel settings-section" id="privacy"><h2>Data and privacy</h2><p>Export the signed-in alias's demonstration records or reset all ETCP demo data on this browser and origin. Reset also removes demo accounts and signs you out; unrelated sites and storage keys are not affected.</p><a class="text-link" href="privacy.html">Read demonstration privacy information →</a><div class="settings-options"><button class="button button-outline" type="button" id="export-data">Export my demo data (JSON)</button><button class="button button-outline" type="button" id="reset-data">Reset all ETCP demo data</button></div></section>
+      </div>
+    </div>
+  </div></main><div data-site-footer></div><div data-notifications></div><div data-dialog-root></div>
+</body>
+</html>

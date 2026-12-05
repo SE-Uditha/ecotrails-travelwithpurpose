@@ -2,8 +2,25 @@
   "use strict";
   const form = document.querySelector("#login-form, #register-form");
   if (!form) return;
-  const isRegistration = form.id === "register-form";
-  const errorSummary = document.querySelector("#form-error");
+  const registration = form.id === "register-form";
+  const alias = form.elements.alias;
+  const password = form.elements.password;
+  const error = document.getElementById("form-error");
+  const params = new URLSearchParams(location.search);
+  const role = params.get("role");
+  if (role === "traveller" || role === "provider") form.querySelector('[name="role"][value="' + role + '"]').checked = true;
+
+  function selectedRole() { return form.elements.role.value; }
+  function demoPassword() { return selectedRole() === "provider" ? "provider2026" : "traveller2026"; }
+  function updateRole() {
+    document.querySelectorAll("[data-role-link]").forEach(function (link) {
+      link.href = link.dataset.roleLink + "?role=" + selectedRole() + (params.get("return") ? "&return=" + encodeURIComponent(params.get("return")) : "");
+    });
+    const hint = document.getElementById("role-password");
+    if (hint) hint.textContent = demoPassword();
+  }
+  form.querySelectorAll('[name="role"]').forEach(function (input) { input.addEventListener("change", updateRole); });
+  updateRole();
 
   document.querySelectorAll("[data-password-toggle]").forEach(function (button) {
     button.addEventListener("click", function () {
@@ -11,99 +28,57 @@
       const visible = input.type === "password";
       input.type = visible ? "text" : "password";
       button.setAttribute("aria-pressed", String(visible));
-      button.setAttribute("aria-label", (visible ? "Hide " : "Show ") + (input.id === "confirm-password" ? "confirm password" : "password"));
+      button.setAttribute("aria-label", visible ? "Hide password" : "Show password");
       button.querySelector("i").className = visible ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
     });
   });
 
-  function setError(input, message) {
-    const target = document.getElementById(input.id + "-error");
-    target.textContent = message;
+  function fieldError(input, message) {
+    document.getElementById(input.id + "-error").textContent = message;
     input.setAttribute("aria-invalid", message ? "true" : "false");
   }
-
-  function validate() {
-    let firstInvalid = null;
-    const name = form.elements.name;
-    const email = form.elements.email;
-    const password = form.elements.password;
-    const confirm = document.getElementById("confirm-password");
-    const errors = [];
-    if (isRegistration) errors.push([name, name.value.trim() ? "" : "Please enter your name."]);
-    errors.push([email, !email.value.trim() ? "Please enter your email address." : (email.validity.typeMismatch ? "Please enter a valid email address." : "")]);
-    errors.push([password, !password.value ? "Please enter your password." : (isRegistration && password.value.length < 8 ? "Use at least 8 characters." : "")]);
-    if (confirm) errors.push([confirm, !confirm.value ? "Please confirm your password." : (confirm.value !== password.value ? "Passwords do not match." : "")]);
-    errors.forEach(function (entry) {
-      setError(entry[0], entry[1]);
-      if (entry[1] && !firstInvalid) firstInvalid = entry[0];
-    });
-    if (firstInvalid) firstInvalid.focus();
-    return !firstInvalid;
-  }
-
-  form.querySelectorAll("input:not([type=radio])").forEach(function (input) {
-    input.addEventListener("input", function () {
-      if (input.getAttribute("aria-invalid") === "true") setError(input, "");
-      errorSummary.textContent = "";
-    });
+  [alias, password].forEach(function (input) {
+    if (input) input.addEventListener("input", function () { fieldError(input, ""); error.textContent = ""; });
   });
 
-  function bytesToHex(bytes) {
-    return Array.from(new Uint8Array(bytes), function (byte) { return byte.toString(16).padStart(2, "0"); }).join("");
-  }
-
-  async function passwordHash(password, salt) {
-    if (!window.crypto || !window.crypto.subtle) throw new Error("Secure browser cryptography is unavailable. Open the prototype using Live Server on localhost.");
-    const encoder = new TextEncoder();
-    const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
-    const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: encoder.encode(salt), iterations: 100000, hash: "SHA-256" }, key, 256);
-    return bytesToHex(bits);
-  }
-
-  function setLoading(loading) {
-    const button = form.querySelector('[type="submit"]');
-    button.disabled = loading;
-    button.setAttribute("aria-busy", String(loading));
-    button.querySelector(".button-label").textContent = loading ? (isRegistration ? "Creating account..." : "Signing in...") : (isRegistration ? "Create account" : "Sign in");
-    button.querySelector("i").className = loading ? "fa-solid fa-circle-notch fa-spin" : "fa-solid fa-arrow-right";
-  }
-
-  form.addEventListener("submit", async function (event) {
+  form.addEventListener("submit", function (event) {
     event.preventDefault();
-    errorSummary.textContent = "";
-    if (!validate()) return;
-    setLoading(true);
-    try {
-      const email = form.elements.email.value.trim().toLowerCase();
-      const password = form.elements.password.value;
-      const users = ETCP.readUsers();
-      const existing = users.find(function (user) { return user.email === email; });
-      if (isRegistration) {
-        if (existing) {
-          setError(form.elements.email, "An account with this email already exists. Please sign in.");
-          form.elements.email.focus();
-          return;
-        }
-        if (!window.crypto || !window.crypto.subtle) throw new Error("Secure browser cryptography is unavailable. Open the prototype using Live Server on localhost.");
-        const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
-        const hash = await passwordHash(password, salt);
-        users.push({ name: form.elements.name.value.trim(), email: email, role: form.elements.role.value, salt: salt, passwordHash: hash });
-        localStorage.setItem(ETCP.usersKey, JSON.stringify(users));
-        localStorage.setItem(ETCP.sessionKey, email);
-        sessionStorage.setItem("etcp.v1.notice", "Your account is ready. Welcome to ETCP!");
-      } else {
-        if (!existing || await passwordHash(password, existing.salt) !== existing.passwordHash) {
-          errorSummary.textContent = "Email or password is incorrect. Please try again.";
-          return;
-        }
-        localStorage.setItem(ETCP.sessionKey, email);
-        sessionStorage.setItem("etcp.v1.notice", "Welcome back, " + existing.name.split(/\s+/)[0] + "!");
-      }
-      window.location.href = "index.html";
-    } catch (error) {
-      errorSummary.textContent = error.message && error.message.indexOf("cryptography") !== -1 ? error.message : "Something went wrong accessing browser storage. Please check your settings and try again.";
-    } finally {
-      setLoading(false);
+    error.textContent = "";
+    const value = alias.value.trim().toLowerCase();
+    const aliasError = /^[a-z0-9_-]{3,20}$/.test(value) ? "" : "Use a fictional alias of 3–20 letters, numbers, underscores or hyphens.";
+    fieldError(alias, aliasError);
+    if (aliasError) { alias.focus(); return; }
+    if (password && !password.value) {
+      fieldError(password, "Enter the shared demonstration password.");
+      password.focus();
+      return;
     }
+    try {
+      const users = ETCP.readUsers();
+      const existing = ETCP.demoUsers.concat(users).find(function (user) { return user.alias === value; });
+      if (registration) {
+        if (existing) {
+          fieldError(alias, "This alias is already in use. Choose another or sign in.");
+          alias.focus();
+          return;
+        }
+        users.push({ alias: value, role: selectedRole() });
+        localStorage.setItem(ETCP.usersKey, JSON.stringify(users));
+      } else if (!existing || existing.role !== selectedRole() || password.value !== demoPassword()) {
+        error.textContent = "Alias, account type or demonstration password is incorrect.";
+        return;
+      }
+      localStorage.setItem(ETCP.sessionKey, JSON.stringify({ alias: value, role: selectedRole() }));
+      const returnTo = params.get("return");
+      const allowedReturn = returnTo && /^(booking\.html\?id=[a-z0-9-]+|checkout\.html|eco-passes\.html|experience\.html\?id=[a-z0-9-]+|voyager\.html(?:\?add=[a-z0-9-]+)?)$/.test(returnTo);
+      location.href = selectedRole() === "traveller" && allowedReturn ? returnTo : (selectedRole() === "provider" ? "provider-dashboard.html" : "traveller-dashboard.html");
+    } catch (exception) {
+      error.textContent = "Unable to access browser storage. Check your browser settings and try again.";
+    }
+  });
+
+  const forgot = document.getElementById("forgot-password");
+  if (forgot) forgot.addEventListener("click", function () {
+    ETCP.modal({ title: "Demonstration password", message: "No reset email is sent. The shared " + selectedRole() + " password is " + demoPassword() + ". Use your demo alias to sign in.", cancelLabel: "Close", confirmLabel: "Got it" });
   });
 }());

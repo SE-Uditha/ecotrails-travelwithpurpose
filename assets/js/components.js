@@ -1,8 +1,12 @@
 (function () {
   "use strict";
 
-  const USERS_KEY = "etcp.v1.users";
-  const SESSION_KEY = "etcp.v1.session";
+  const USERS_KEY = "etcp.demo.aliases";
+  const SESSION_KEY = "etcp.demo.session";
+  const demoUsers = [
+    { alias: "traveller", role: "traveller" },
+    { alias: "provider", role: "provider" }
+  ];
 
   function readUsers() {
     const stored = localStorage.getItem(USERS_KEY);
@@ -13,8 +17,12 @@
   }
 
   function currentUser() {
-    const email = localStorage.getItem(SESSION_KEY);
-    return email ? readUsers().find(function (user) { return user.email === email; }) : null;
+    const stored = localStorage.getItem(SESSION_KEY);
+    if (!stored) return null;
+    const session = JSON.parse(stored);
+    return demoUsers.concat(readUsers()).find(function (user) {
+      return user.alias === session.alias && user.role === session.role;
+    }) || null;
   }
 
   function toast(message, type) {
@@ -101,9 +109,9 @@
     const root = document.querySelector("[data-site-header]");
     if (!root) return;
     root.innerHTML = '<header class="site-header"><div class="container header-inner">' +
-      '<a class="brand" href="index.html" aria-label="ETCP home"><span class="brand-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span><span class="brand-name">eco<span>trails</span><small>TRAVEL WITH PURPOSE</small></span></a>' +
+      '<a class="brand" href="index.html" aria-label="ETCP home"><span class="brand-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span><span class="brand-name">ETCP<small>TRAVEL WITH PURPOSE</small></span></a>' +
       '<button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>' +
-      '<nav class="navigation" id="primary-navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#experiences">Explore</a><a href="index.html#our-story">Our story</a><div class="nav-auth"></div></nav></div></header>';
+      '<nav class="navigation" id="primary-navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="discover.html">Discover</a><a href="eco-passes.html">Eco-Passes</a><a href="traveller-dashboard.html">My Journeys</a><a href="voyager.html">Voyager</a><a href="register.html?role=provider">Become a Provider</a><a href="settings.html">Settings</a><div class="nav-auth"></div></nav></div></header>';
     const menu = root.querySelector(".menu-toggle");
     const nav = root.querySelector(".navigation");
     menu.addEventListener("click", function () {
@@ -125,7 +133,11 @@
       if (user) {
         const greeting = document.createElement("span");
         greeting.className = "nav-greeting";
-        greeting.textContent = "Hi, " + user.name.split(/\s+/)[0];
+        greeting.textContent = "Hi, " + user.alias;
+        const dashboard = document.createElement("a");
+        dashboard.className = "nav-signin";
+        dashboard.href = user.role === "provider" ? "provider-dashboard.html" : "traveller-dashboard.html";
+        dashboard.textContent = user.role === "provider" ? "Provider dashboard" : "My dashboard";
         const signOut = document.createElement("button");
         signOut.className = "button button-outline button-small";
         signOut.type = "button";
@@ -134,14 +146,13 @@
           if (await modal({ title: "Sign out?", message: "You can sign back in on this browser whenever you're ready.", confirmLabel: "Sign out" })) {
             try {
               localStorage.removeItem(SESSION_KEY);
-              renderHeader();
-              toast("You have signed out.");
+              window.location.href = "index.html";
             } catch (error) {
               toast("Could not sign out. Please check your browser storage settings.", "error");
             }
           }
         });
-        auth.append(greeting, signOut);
+        auth.append(greeting, dashboard, signOut);
       } else {
         auth.innerHTML = '<a class="nav-signin" href="login.html">Sign in</a><a class="button button-primary button-small" href="register.html">Join the journey <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>';
       }
@@ -155,15 +166,17 @@
     const root = document.querySelector("[data-site-footer]");
     if (!root) return;
     root.innerHTML = '<footer class="site-footer"><div class="container"><div class="footer-grid">' +
-      '<div><a class="brand footer-brand" href="index.html" aria-label="ETCP home"><span class="brand-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span><span class="brand-name">eco<span>trails</span><small>TRAVEL WITH PURPOSE</small></span></a><p>Thoughtful travel for a more beautiful world. Discover the extraordinary, responsibly.</p></div>' +
-      '<div><h2>EXPLORE</h2><a href="index.html#experiences">Travel inspiration</a><a href="index.html#our-story">Our approach</a></div>' +
-      '<div><h2>YOUR ACCOUNT</h2><a href="login.html">Sign in</a><a href="register.html">Create an account</a></div>' +
-      '<div><h2>OUR HOME</h2><p>Made for curious travellers,<br>from Sri Lanka to the world.</p></div></div>' +
+      '<div><a class="brand footer-brand" href="index.html" aria-label="ETCP home"><span class="brand-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span><span class="brand-name">ETCP<small>TRAVEL WITH PURPOSE</small></span></a><p>Thoughtful travel for a more beautiful world. Discover the extraordinary, responsibly.</p></div>' +
+      '<div><h2>EXPLORE</h2><a href="discover.html">Discover</a><a href="index.html#destinations">Destinations</a><a href="eco-passes.html">Eco-Passes</a><a href="index.html#our-story">Our approach</a></div>' +
+      '<div><h2>YOUR ACCOUNT</h2><a href="login.html">Traveller sign in</a><a href="login.html?role=provider">Provider sign in</a><a href="register.html?role=provider">Become a provider</a><a href="traveller-dashboard.html">My journeys</a><a href="settings.html">Settings</a><a href="privacy.html">Privacy</a></div>' +
+      '<div><h2>ABOUT THIS PROTOTYPE</h2><p>Made for curious travellers, from Sri Lanka to the world. All bookings, payments and subscriptions are simulations.</p></div></div>' +
       '<div class="footer-bottom"><span>&copy; ' + new Date().getFullYear() + ' Eco-Tourism Cloud Platform. Prototype Version 1.</span><span>Made with care for our planet <i class="fa-solid fa-heart" aria-hidden="true"></i></span></div></div></footer>';
   }
 
   function setupImages() {
     document.querySelectorAll("img[data-fallback]").forEach(function (image) {
+      if (image.dataset.fallbackBound) return;
+      image.dataset.fallbackBound = "true";
       function applyFallback() {
         if (image.dataset.fallbackApplied) return;
         image.dataset.fallbackApplied = "true";
@@ -175,17 +188,8 @@
     });
   }
 
-  window.ETCP = { readUsers: readUsers, currentUser: currentUser, usersKey: USERS_KEY, sessionKey: SESSION_KEY, toast: toast, modal: modal, confirm: modal, createSidebar: createSidebar };
+  window.ETCP = { readUsers: readUsers, demoUsers: demoUsers, currentUser: currentUser, usersKey: USERS_KEY, sessionKey: SESSION_KEY, toast: toast, modal: modal, confirm: modal, createSidebar: createSidebar, setupImages: setupImages };
   setupImages();
   renderHeader();
   renderFooter();
-  try {
-    const message = sessionStorage.getItem("etcp.v1.notice");
-    if (message) {
-      sessionStorage.removeItem("etcp.v1.notice");
-      toast(message);
-    }
-  } catch (error) {
-    toast("Browser storage is unavailable; account features may not work.", "error");
-  }
 }());
