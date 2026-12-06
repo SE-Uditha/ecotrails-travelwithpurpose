@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b5e20">
+  <title>Compare ETCP prototypes</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .compare-main { max-width: 1200px; margin: auto; padding: 48px 24px; }
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; margin-top: 30px; }
+    .compare-card { padding: 24px; background: #fff; border: 1px solid #dce5dc; border-radius: 12px; box-shadow: var(--shadow); }
+    .compare-card h2 { font-size: 1.25rem; color: #1b5e20; }
+    .compare-card p { margin: 12px 0; }
+    .compare-card nav a { display: inline-block; margin: 5px 12px 5px 0; text-decoration: underline; }
+    .compare-card .button { margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="compare-main">
+    <span class="eyebrow"><span></span> EVALUATOR GUIDE</span>
+    <h1>Compare ETCP prototypes</h1>
+    <p>Four independent, browser-local demonstrations. V2–V4 are expert-led design candidates, not validated participant-driven iterations. Open a version for normal tasks; comparison controls do not appear within those workflows.</p>
+    <div class="compare-grid">
+      <article class="compare-card"><h2>V1 · Initial design</h2><p>The preserved original interface and shared demonstration modules.</p><p><strong>Changes:</strong> baseline for comparison.</p><p><strong>Validation:</strong> targeted technical checks; participant testing pending.</p><a class="button button-primary" href="Prototype_V1/index.html">Open Prototype V1</a><nav aria-label="V1 comparison screens"><a href="Prototype_V1/discover.html">Discovery</a><a href="Prototype_V1/booking.html?id=ella-trail">Booking</a><a href="Prototype_V1/voyager.html">Voyager</a></nav></article>
+      <article class="compare-card"><h2>V2 · Navigation and usability</h2><p>Clearer navigation and discovery controls.</p><p><strong>Changes:</strong> active navigation, removable filters, saved search and mobile filter toggle.</p><p><strong>Validation:</strong> targeted technical checks; participant testing pending.</p><a class="button button-primary" href="Prototype_V2/index.html">Open Prototype V2</a><nav aria-label="V2 comparison screens"><a href="Prototype_V2/discover.html">Discovery</a><a href="Prototype_V2/booking.html?id=ella-trail">Booking</a><a href="Prototype_V2/voyager.html">Voyager</a></nav></article>
+      <article class="compare-card"><h2>V3 · Booking and accessibility</h2><p>More transparent booking steps and recovery.</p><p><strong>Changes:</strong> progress indicator, restored booking selections and larger mobile targets.</p><p><strong>Validation:</strong> targeted technical checks; full accessibility and participant testing pending.</p><a class="button button-primary" href="Prototype_V3/index.html">Open Prototype V3</a><nav aria-label="V3 comparison screens"><a href="Prototype_V3/discover.html">Discovery</a><a href="Prototype_V3/booking.html?id=ella-trail">Booking</a><a href="Prototype_V3/voyager.html">Voyager</a></nav></article>
+      <article class="compare-card"><h2>V4 · Sustainability and final experience</h2><p>Clearer responsible-travel information and personalization.</p><p><strong>Changes:</strong> travel guidance, recent views, recommendation explanations, map legend and transport comparison.</p><p><strong>Validation:</strong> targeted technical checks; participant testing pending.</p><a class="button button-primary" href="Prototype_V4/index.html">Open Prototype V4</a><nav aria-label="V4 comparison screens"><a href="Prototype_V4/discover.html">Discovery</a><a href="Prototype_V4/booking.html?id=ella-trail">Booking</a><a href="Prototype_V4/voyager.html">Voyager</a></nav></article>
+    </div>
+    <p>Details and limitations: <a href="Documentation/VERSION_COMPARISON.md">version comparison</a>, <a href="Documentation/TEST_RESULTS.md">technical results</a>, and <a href="Documentation/USABILITY_TEST_PLAN.md">usability test plan</a>.</p>
+  </main>
+</body>
+</html>

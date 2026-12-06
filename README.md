@@ -1,5 +1,13 @@
 # Eco-Tourism Cloud Platform (ETCP)
 
+## Prototype iterations
+
+Open [comparison.html](comparison.html) with VS Code Live Server to compare the preserved [V1](Prototype_V1/index.html) and expert-led [V2](Prototype_V2/index.html), [V3](Prototype_V3/index.html) and [V4](Prototype_V4/index.html). Each folder is independently runnable; the original root prototype files remain available. Comparison links are outside normal task workflows.
+
+Versions use separate browser-local keys: V1 `etcp.*`, V2 `etcp.v2.*`, V3 `etcp.v3.*`, and V4 `etcp.v4.*`. A reset only removes that version's listed keys. Initial static catalogs and demo credentials are equivalent; changes such as seeded provider listings occur independently per version.
+
+The iterations are **expert-led candidates**, not proven improvements from participant feedback. See [Documentation/TEST_RESULTS.md](Documentation/TEST_RESULTS.md), [Documentation/VERSION_COMPARISON.md](Documentation/VERSION_COMPARISON.md) and [Documentation/USABILITY_TEST_PLAN.md](Documentation/USABILITY_TEST_PLAN.md). Significant requested refinements and full end-user testing remain outstanding; no WCAG conformance or feedback-dependent assessment outcome is claimed.
+
 Prototype Version 1 is a front-end demonstration for a Pearson BTEC HND User Experience and Interface Design assignment. It includes the Eco-Discovery Hub, Eco-Journeys traveller dashboard, Eco-Explorer Network provider dashboard and Voyager itinerary planner.
 
 ## Run the prototype
