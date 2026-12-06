@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Illustration of a green mountain landscape">
+  <rect width="1200" height="800" fill="#dfead7"/>
+  <circle cx="920" cy="170" r="80" fill="#f3d9aa"/>
+  <path d="M0 570 275 250 510 550 740 210 1200 620V800H0Z" fill="#a5c5a1"/>
+  <path d="M0 650 280 410 540 680 845 365 1200 645V800H0Z" fill="#6c9e72"/>
+  <path d="M0 710Q290 590 590 710T1200 680V800H0Z" fill="#326b40"/>
+</svg>

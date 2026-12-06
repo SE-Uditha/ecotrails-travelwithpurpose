@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1b5e20">
+  <title>Discover experiences | ETCP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"><link rel="stylesheet" href="assets/css/styles.css"><link rel="stylesheet" href="assets/css/discovery.css">
+  <script src="assets/js/personalization.js" defer></script><script src="assets/js/components.js" defer></script><script src="assets/js/discovery-data.js" defer></script><script src="assets/js/discovery-common.js" defer></script><script src="assets/js/discover.js" defer></script>
+  <link rel="stylesheet" href="assets/css/personalization.css">
+</head><body>
+  <a class="skip-link" href="#main">Skip to content</a><div data-site-header></div>
+  <main id="main" class="module-main"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span aria-current="page">Discover</span></nav>
+    <div class="module-heading"><span class="eyebrow"><span></span> ECO-DISCOVERY HUB</span><h1>Find your next meaningful journey.</h1><p>Explore fictional experiences inspired by extraordinary places. All prices, ratings and availability are demonstration data.</p></div>
+    <button id="filter-toggle" class="button button-outline filter-toggle" type="button" aria-expanded="false" aria-controls="filters">Show filters</button>
+    <div class="discovery-layout">
+      <form id="filters" class="module-panel filter-panel">
+        <div class="filter-heading"><h2>Find experiences</h2><button class="inline-button" type="reset">Clear all</button></div>
+        <label>Search<input type="search" name="query" placeholder="Experience, place or provider"></label>
+        <label>Destination<select name="destination" id="filter-destination"><option value="">All destinations</option></select></label>
+        <label>Activity<select name="category" id="filter-category"><option value="">All activities</option></select></label>
+        <div class="filter-pair"><label>Min price (USD)<input type="number" name="minPrice" min="0" step="1" placeholder="0"></label><label>Max price (USD)<input type="number" name="maxPrice" min="0" step="1" placeholder="Any"></label></div>
+        <label>Minimum sustainability rating<select name="sustainability"><option value="">Any rating</option><option value="4">4+ / 5</option><option value="4.5">4.5+ / 5</option><option value="4.8">4.8+ / 5</option></select></label>
+        <label>Minimum customer rating<select name="rating"><option value="">Any rating</option><option value="4">4+ / 5</option><option value="4.5">4.5+ / 5</option><option value="4.8">4.8+ / 5</option></select></label>
+        <label>Maximum duration<select name="duration"><option value="">Any duration</option><option value="4">Up to 4 hours</option><option value="8">Up to 8 hours</option><option value="24">Up to 24 hours</option></select></label>
+        <label>Available on<input type="date" name="date"></label>
+        <p id="filter-error" class="field-error" role="alert"></p>
+        <button type="submit" class="button button-primary button-full">Apply filters</button>
+      </form>
+      <section aria-label="Experience results">
+        <div class="results-toolbar"><p id="result-count" role="status">Loading experiences...</p><div class="toolbar-actions"><label>Sort by <select id="sort"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Customer rating</option><option value="sustainability">Sustainability</option><option value="duration">Duration</option></select></label><div class="view-toggle" aria-label="View mode"><button type="button" id="grid-view" aria-label="Grid view" aria-pressed="true"><i class="fa-solid fa-grip" aria-hidden="true"></i></button><button type="button" id="list-view" aria-label="List view" aria-pressed="false"><i class="fa-solid fa-list" aria-hidden="true"></i></button></div></div></div>
+        <div id="active-filters" class="active-filters" aria-label="Active filters"></div>
+        <div id="results" class="discovery-grid"></div><div id="no-results" class="empty-state" hidden><i class="fa-solid fa-seedling" aria-hidden="true"></i><h2>No experiences found</h2><p>Try changing or clearing your filters.</p><button type="button" id="clear-results" class="button button-outline">Clear filters</button></div>
+      </section>
+    </div>
+  </div></main><div data-site-footer></div><div data-notifications></div><div data-dialog-root></div>
+</body></html>
