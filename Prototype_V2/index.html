@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b5e20">
+  <meta name="description" content="Discover a more thoughtful way to travel with the Eco-Tourism Cloud Platform.">
+  <title>Eco-Tourism Cloud Platform | Travel thoughtfully</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/personalization.js" defer></script><script src="assets/js/components.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="assets/css/personalization.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-site-header></div>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Nine_arch_bridge%2C_Ella%2C_Sri_lanka.jpg/1280px-Nine_arch_bridge%2C_Ella%2C_Sri_lanka.jpg" data-fallback="assets/images/nature-fallback.svg" alt="">
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <span class="eyebrow hero-eyebrow"><span></span> TRAVEL WITH PURPOSE</span>
+        <h1 id="hero-title">Go somewhere<br><em>that matters.</em></h1>
+        <p>Discover extraordinary places, connect with local communities, and leave the world a little better than you found it.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#experiences">Explore experiences <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="hero-link" href="#our-story"><span><i class="fa-solid fa-play" aria-hidden="true"></i></span> Our approach</a>
+        </div>
+        <div class="hero-note"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Better journeys begin with thoughtful choices.</div>
+      </div>
+      <div class="hero-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Nine Arch Bridge<br><strong>Ella, Sri Lanka</strong></span></div>
+    </section>
+
+    <section class="search-section" aria-labelledby="search-title">
+      <div class="container">
+        <form class="search-box" id="search-form">
+          <div class="search-intro"><span class="eyebrow"><span></span> FIND YOUR NEXT JOURNEY</span><h2 id="search-title">Where will you wander?</h2></div>
+          <div class="search-fields">
+            <label>Destination<select name="destination" id="destination"><option value="">All destinations</option><option>Ella</option><option>Sinharaja</option><option>Kandy</option><option>Yala</option><option>Udawalawe</option><option>Knuckles Mountain Range</option></select></label>
+            <label>Activity type<select name="activity" id="activity"><option value="">All activities</option><option value="hiking">Hiking</option><option value="wildlife">Wildlife</option><option value="culture">Culture</option><option value="forest">Forest</option></select></label>
+            <label>Travel date<input type="date" name="date" id="travel-date"></label>
+            <button type="submit" class="button button-primary"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search experiences</button>
+          </div>
+          <p class="search-hint">Demo search filters the sample experiences below. Dates are illustrative; availability is not checked.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="intro-strip" aria-label="Our travel principles">
+      <div class="container principles">
+        <div><span class="principle-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span><span><strong>Travel lighter</strong><small>Make more mindful choices</small></span></div>
+        <div><span class="principle-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span><span><strong>Connect locally</strong><small>Celebrate people and culture</small></span></div>
+        <div><span class="principle-icon"><i class="fa-solid fa-earth-asia" aria-hidden="true"></i></span><span><strong>Explore meaningfully</strong><small>See the world differently</small></span></div>
+      </div>
+    </section>
+
+    <section class="section" id="experiences">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow"><span></span> FIND YOUR KIND OF WILD</span><h2>Experiences worth<br class="desktop-break"> travelling for.</h2></div>
+          <p>From misty mountains to wild forests, find inspiration for your next more mindful adventure.</p>
+        </div>
+        <p id="search-status" class="results-status" role="status" tabindex="-1">Showing all 6 demonstration experiences.</p>
+        <div class="experience-grid">
+          <article class="experience-card" data-destination="Ella" data-activity="hiking">
+            <div class="card-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Nine_arch_bridge%2C_Ella%2C_Sri_lanka.jpg/1280px-Nine_arch_bridge%2C_Ella%2C_Sri_lanka.jpg" data-fallback="assets/images/nature-fallback.svg" alt="Nine Arch Bridge in Ella" loading="lazy"><span class="image-tag"><i class="fa-solid fa-leaf" aria-hidden="true"></i> NATURE</span></div>
+            <div class="card-body"><span class="card-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ELLA, SRI LANKA</span><h3>Highland trail in Ella</h3><p>Imagine a slow-paced walk through tea country and the surrounding highlands.</p><span class="card-category">Hiking <i class="fa-solid fa-leaf" aria-hidden="true"></i></span></div>
+          </article>
+          <article class="experience-card" data-destination="Sinharaja" data-activity="forest">
+            <div class="card-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Sinharaja_Forest_waterfall3.JPG/960px-Sinharaja_Forest_waterfall3.JPG" data-fallback="assets/images/nature-fallback.svg" alt="Waterfall in Sinharaja Forest" loading="lazy"><span class="image-tag"><i class="fa-solid fa-tree" aria-hidden="true"></i> FOREST</span></div>
+            <div class="card-body"><span class="card-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> SINHARAJA, SRI LANKA</span><h3>Rainforest discovery</h3><p>Explore the idea of a guided walk in one of Sri Lanka's remarkable rainforests.</p><span class="card-category">Forest <i class="fa-solid fa-leaf" aria-hidden="true"></i></span></div>
+          </article>
+          <article class="experience-card" data-destination="Yala" data-activity="wildlife">
+            <div class="card-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Elephant_Herd_Yala_National_Park.jpg/1280px-Elephant_Herd_Yala_National_Park.jpg" data-fallback="assets/images/nature-fallback.svg" alt="Elephant herd in Yala National Park" loading="lazy"><span class="image-tag"><i class="fa-solid fa-paw" aria-hidden="true"></i> WILDLIFE</span></div>
+            <div class="card-body"><span class="card-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> YALA, SRI LANKA</span><h3>Wildlife in Yala</h3><p>Picture a wildlife encounter that puts respectful observation first.</p><span class="card-category">Wildlife <i class="fa-solid fa-leaf" aria-hidden="true"></i></span></div>
+          </article>
+          <article class="experience-card" data-destination="Kandy" data-activity="culture"><div class="card-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Sri_Lanka%2C_Kandy_lake.jpg/1280px-Sri_Lanka%2C_Kandy_lake.jpg" data-fallback="assets/images/nature-fallback.svg" alt="Kandy Lake in Sri Lanka" loading="lazy"><span class="image-tag"><i class="fa-solid fa-landmark" aria-hidden="true"></i> CULTURE</span></div><div class="card-body"><span class="card-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> KANDY, SRI LANKA</span><h3>Culture in the hills</h3><p>Discover inspiration in Kandy's living traditions and lakeside setting.</p><span class="card-category">Culture <i class="fa-solid fa-leaf" aria-hidden="true"></i></span></div></article>
+          <article class="experience-card" data-destination="Udawalawe" data-activity="wildlife"><div class="card-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/A_herd_of_spotted_deers_spotted_with_a_beautiful_Asian_elephant_near_the_Udawalawe_reservoir%2C_in_Sri_Lanka.jpg/960px-A_herd_of_spotted_deers_spotted_with_a_beautiful_Asian_elephant_near_the_Udawalawe_reservoir%2C_in_Sri_Lanka.jpg" data-fallback="assets/images/nature-fallback.svg" alt="Elephant and deer near Udawalawe reservoir" loading="lazy"><span class="image-tag"><i class="fa-solid fa-paw" aria-hidden="true"></i> WILDLIFE</span></div><div class="card-body"><span class="card-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> UDAWALAWE, SRI LANKA</span><h3>Discover Udawalawe</h3><p>Learn about the landscapes and wildlife of this celebrated national park.</p><span class="card-category">Wildlife <i class="fa-solid fa-leaf" aria-hidden="true"></i></span></div></article>
+          <article class="experience-card" data-destination="Knuckles Mountain Range" data-activity="hiking"><div class="card-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Knuckles_mountains_range.jpg/1280px-Knuckles_mountains_range.jpg" data-fallback="assets/images/nature-fallback.svg" alt="View of the Knuckles mountain range" loading="lazy"><span class="image-tag"><i class="fa-solid fa-mountain" aria-hidden="true"></i> HIKING</span></div><div class="card-body"><span class="card-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> KNUCKLES, SRI LANKA</span><h3>Knuckles mountain paths</h3><p>Find inspiration in misty ridges and trails through the mountain range.</p><span class="card-category">Hiking <i class="fa-solid fa-leaf" aria-hidden="true"></i></span></div></article>
+        </div>
+        <div id="search-empty" class="empty-state" hidden><i class="fa-solid fa-seedling" aria-hidden="true"></i><h3>No matching experiences</h3><p>Try a different destination or activity.</p><button class="button button-outline" id="clear-search" type="button">Show all experiences</button></div>
+        <p class="showcase-note">Demonstration experiences only. Destination photographs show the area, not necessarily the fictional activity. <a href="photo-credits.html">Photo credits</a>.</p>
+        <a class="button button-outline discovery-link" href="discover.html">Explore all demo experiences <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="destinations"><div class="container"><div class="section-heading"><div><span class="eyebrow"><span></span> EXPLORE SRI LANKA</span><h2>Places to fall in love with.</h2></div><p>Choose a destination to explore its sample experience.</p></div><div class="destination-grid">
+      <button type="button" class="destination-tile" data-destination-filter="Ella"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i><strong>Ella</strong><span>Highland trails</span></button>
+      <button type="button" class="destination-tile" data-destination-filter="Sinharaja"><i class="fa-solid fa-tree" aria-hidden="true"></i><strong>Sinharaja</strong><span>Rainforest walks</span></button>
+      <button type="button" class="destination-tile" data-destination-filter="Kandy"><i class="fa-solid fa-landmark" aria-hidden="true"></i><strong>Kandy</strong><span>Culture &amp; heritage</span></button>
+      <button type="button" class="destination-tile" data-destination-filter="Yala"><i class="fa-solid fa-paw" aria-hidden="true"></i><strong>Yala</strong><span>Wildlife encounters</span></button>
+      <button type="button" class="destination-tile" data-destination-filter="Udawalawe"><i class="fa-solid fa-binoculars" aria-hidden="true"></i><strong>Udawalawe</strong><span>National park</span></button>
+      <button type="button" class="destination-tile" data-destination-filter="Knuckles Mountain Range"><i class="fa-solid fa-mountain" aria-hidden="true"></i><strong>Knuckles Mountain Range</strong><span>Misty mountains</span></button>
+    </div></div></section>
+
+    <section class="section" id="categories"><div class="container"><div class="section-heading"><div><span class="eyebrow"><span></span> FOLLOW YOUR CURIOSITY</span><h2>Explore your way.</h2></div><p>Pick an activity to filter the demonstration experiences.</p></div><div class="category-grid">
+      <button type="button" class="category-tile" data-activity-filter="hiking"><i class="fa-solid fa-person-hiking" aria-hidden="true"></i><strong>Hiking</strong><span>Find your next trail &rarr;</span></button>
+      <button type="button" class="category-tile" data-activity-filter="wildlife"><i class="fa-solid fa-paw" aria-hidden="true"></i><strong>Wildlife</strong><span>Observe with care &rarr;</span></button>
+      <button type="button" class="category-tile" data-activity-filter="culture"><i class="fa-solid fa-people-group" aria-hidden="true"></i><strong>Culture</strong><span>Connect with place &rarr;</span></button>
+      <button type="button" class="category-tile" data-activity-filter="forest"><i class="fa-solid fa-seedling" aria-hidden="true"></i><strong>Forest</strong><span>Step into green &rarr;</span></button>
+    </div></div></section>
+
+    <section class="story-section" id="our-story">
+      <div class="container story-grid">
+        <div class="story-image-wrap"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Knuckles_Forest%2C_Sri_lanka.jpg/1280px-Knuckles_Forest%2C_Sri_lanka.jpg" data-fallback="assets/images/nature-fallback.svg" alt="Forest in Sri Lanka's Knuckles range" loading="lazy"><div class="story-badge"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span>For the places<br><strong>we love.</strong></span></div></div>
+        <div class="story-copy"><span class="eyebrow"><span></span> A BETTER WAY TO EXPLORE</span><h2>Good journeys.<br><em>Gentler footprints.</em></h2><p>We believe the best travel experiences make a positive connection: with the places we visit, the people we meet and the natural world around us.</p><p>Travel responsibly: follow local guidance, respect wildlife from a distance, reduce waste, and support local communities. Our sample listings are not environmental certifications.</p><a class="text-link" href="register.html">Become part of the journey <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+      </div>
+    </section>
+    <section class="pass-section" id="eco-passes"><div class="container pass-inner"><div><span class="eyebrow light-eyebrow"><span></span> MORE MEANING IN EVERY MILE</span><h2>Meet the Eco-Pass.</h2><p>Explore demonstration plans connecting thoughtful travellers with inspiring experiences.</p><p class="pass-note">Simulation only. No real passes are issued or sold.</p><a class="button button-light" href="eco-passes.html">Compare demo plans <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div><div class="pass-card"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span>ETCP / CONCEPT</span><strong>Explore with<br>purpose.</strong><small>YOUR ECO-PASS PREVIEW</small></div></div></section>
+    <section class="section" id="voyager"><div class="container"><div class="section-heading"><div><span class="eyebrow"><span></span> YOUR JOURNEY, SIMPLIFIED</span><h2>How ETCP works.</h2></div><p>From a spark of inspiration to a more thoughtful adventure.</p></div><div class="steps-grid"><article><span>01</span><h3>Discover</h3><p>Explore sample destinations and activities that spark your curiosity.</p></article><article><span>02</span><h3>Connect</h3><p>Create a demonstration account as a traveller or tourism provider.</p></article><article><span>03</span><h3>Journey mindfully</h3><p>Imagine planning a trip that respects nature and local communities.</p></article></div><p class="showcase-note">Voyager is a journey-planning concept. Bookings on this site are simulations only.</p></div></section>
+    <section class="section section-soft" id="providers"><div class="container"><div class="section-heading"><div><span class="eyebrow"><span></span> PEOPLE BEHIND THE PLACES</span><h2>Meet our sample providers.</h2></div><p>Fictional provider profiles, created to illustrate the platform.</p></div><div class="provider-grid"><article class="info-card"><span class="principle-icon"><i class="fa-solid fa-mountain" aria-hidden="true"></i></span><h3>Highland Pathways</h3><p>Demo hiking provider · Ella</p><span>Imagining small-group adventures through the hills.</span></article><article class="info-card"><span class="principle-icon"><i class="fa-solid fa-tree" aria-hidden="true"></i></span><h3>Rainforest Roots</h3><p>Demo nature provider · Sinharaja</p><span>Imagining forest experiences inspired by local knowledge.</span></article><article class="info-card"><span class="principle-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span><h3>Wild Earth Trails</h3><p>Demo wildlife provider · Udawalawe</p><span>Imagining wildlife journeys with respect for nature.</span></article></div><a class="text-link" href="register.html?role=provider">Join as a provider <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></section>
+    <section class="section" id="testimonials"><div class="container"><div class="section-heading"><div><span class="eyebrow"><span></span> JOURNEYS THAT INSPIRE</span><h2>Stories from the trail.</h2></div><p>Fictional testimonials for demonstration only; not real traveller feedback.</p></div><div class="testimonial-grid"><blockquote><span aria-hidden="true">“</span><p>A journey that reminded me to slow down and notice the world around me.</p><footer>Sample traveller · Ella</footer></blockquote><blockquote><span aria-hidden="true">“</span><p>Learning about a place and its people made the adventure feel so much richer.</p><footer>Sample traveller · Kandy</footer></blockquote><blockquote><span aria-hidden="true">“</span><p>It inspired me to think more carefully about how I explore.</p><footer>Sample traveller · Sinharaja</footer></blockquote></div></div></section>
+    <section class="newsletter-section"><div class="container newsletter-inner"><div><span class="eyebrow"><span></span> A LITTLE INSPIRATION</span><h2>Good journeys, in your inbox.</h2><p>Try our newsletter subscription simulation. No emails will be sent or stored.</p></div><form id="newsletter-form" novalidate><label for="newsletter-email">Email address</label><div class="newsletter-fields"><input type="email" id="newsletter-email" placeholder="you@example.com" required aria-describedby="newsletter-error"><button class="button button-primary" type="submit">Subscribe <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div><span class="field-error" id="newsletter-error" role="alert"></span><p id="newsletter-status" role="status"></p></form></div></section>
+    <section class="join-section">
+      <div class="container join-inner"><div><span class="eyebrow light-eyebrow"><span></span> YOUR JOURNEY STARTS HERE</span><h2>Ready to travel differently?</h2><p>Join a community that cares about where it goes.</p></div><a class="button button-light" href="register.html">Create an account <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+    </section>
+  </main>
+  <div data-site-footer></div>
+  <div data-notifications></div>
+  <div data-dialog-root></div>
+</body>
+</html>
