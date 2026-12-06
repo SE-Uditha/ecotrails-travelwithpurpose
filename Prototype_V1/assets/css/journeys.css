@@ -1,0 +1,61 @@
+.workspace-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: 28px; }
+.workspace-sidebar { position: sticky; top: 20px; min-width: 0; padding: 18px; border: 1px solid #e6eee3; border-radius: 12px; background: #fff; }
+.workspace-profile { padding: 8px 8px 20px; border-bottom: 1px solid #edf1eb; }
+.workspace-profile strong, .workspace-profile small { display: block; overflow-wrap: anywhere; }
+.workspace-profile strong { margin-top: 10px; color: var(--primary); }
+.workspace-profile small { color: var(--muted); font-size: 0.6875rem; }
+.workspace-sidebar nav { display: grid; gap: 3px; margin-top: 12px; }
+.workspace-sidebar nav a { padding: 9px 10px; border-radius: 7px; color: #536e54; font-size: 0.75rem; font-weight: 600; }
+.workspace-sidebar nav a:hover, .workspace-sidebar nav a:focus-visible { background: #eaf3e7; color: var(--primary); }
+.workspace-content { min-width: 0; }
+.workspace-content h1 { margin: 14px 0; color: #203d28; font-size: clamp(1.8125rem, 3.5vw, 2.625rem); }
+.journey-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 25px 0 10px; }
+.journey-stat { display: grid; gap: 5px; padding: 20px; border: 1px solid #e6eee3; border-radius: 12px; background: #fff; }
+.journey-stat i { color: var(--secondary); }
+.journey-stat strong { color: var(--primary); font-family: var(--heading); font-size: 1.375rem; }
+.journey-stat span { color: var(--muted); font-size: 0.75rem; }
+.journey-section, .voyager-section { margin-top: 22px; }
+.booking-tabs, .saved-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.booking-tabs button, .saved-actions button, .item-actions button { padding: 8px 12px; border: 1px solid #dce5dc; border-radius: 7px; background: #fff; color: var(--primary); font-size: 0.75rem; font-weight: 700; }
+.booking-tabs button[aria-pressed="true"] { border-color: var(--primary); background: #eaf3e7; }
+.saved-actions { align-items: center; margin: 8px 0; }
+.saved-actions a { color: var(--primary); font-size: 0.75rem; font-weight: 700; text-decoration: underline; }
+.journey-filters { display: grid; grid-template-columns: 1fr 180px; gap: 15px; margin-top: 20px; }
+.interest-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
+.module-panel .interest-grid label, .module-panel .stars label { margin: 0; font-weight: 400; }
+.module-panel fieldset { border: 0; padding: 0; }
+.stars { display: flex; gap: 12px; margin-bottom: 16px; }
+.stars legend { margin-bottom: 8px; font-weight: 700; }
+.stars span { color: #9c641f; }
+.recommendations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.voyager-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 24px; }
+.itinerary-item { display: flex; align-items: start; justify-content: space-between; gap: 10px; padding: 16px 0; border-top: 1px solid #edf1eb; }
+.itinerary-item strong, .itinerary-item span { display: block; }
+.itinerary-item span { color: var(--muted); font-size: 0.75rem; }
+.itinerary-item label { margin-top: 8px; }
+.item-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.item-actions button:disabled { opacity: .4; cursor: not-allowed; }
+.spaced-label { margin-top: 18px; }
+.itinerary-link { display: flex; }
+.provider-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.provider-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.provider-chart { min-width: 0; height: 260px; position: relative; }
+.provider-chart canvas { max-width: 100%; }
+@media (max-width: 550px) {
+  .provider-form-grid, .provider-charts { grid-template-columns: 1fr; }
+}
+@media (max-width: 800px) {
+  .workspace-layout, .voyager-layout { grid-template-columns: minmax(0, 1fr); }
+  .workspace-sidebar { position: static; }
+  .workspace-sidebar nav { display: flex; overflow-x: auto; }
+  .workspace-sidebar nav a { white-space: nowrap; }
+}
+@media (max-width: 550px) {
+  .journey-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey-filters, .recommendations, .interest-grid { grid-template-columns: 1fr; }
+  .itinerary-item { flex-direction: column; }
+}
+@media print {
+  .voyager-layout { display: block; }
+  .voyager-layout > div:nth-child(2), #trip-form, #trip-select, #add-experience, #add-activity, #add-booking, #add-booked, .item-actions, #print-itinerary, .workspace-sidebar { display: none !important; }
+}

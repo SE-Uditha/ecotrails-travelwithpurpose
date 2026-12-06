@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b5e20">
+  <meta name="description" content="Create a demonstration account with the Eco-Tourism Cloud Platform.">
+  <title>Create an account | Eco-Tourism Cloud Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/personalization.js" defer></script><script src="assets/js/components.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+  <link rel="stylesheet" href="assets/css/personalization.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-site-header></div>
+  <main id="main" class="auth-main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span aria-current="page">Create account</span></nav>
+      <div class="auth-layout">
+        <div class="auth-visual register-visual"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" data-fallback="assets/images/nature-fallback.svg" alt="Mountains and a lake surrounded by trees"><div class="auth-visual-copy"><span class="eyebrow hero-eyebrow"><span></span> MAKE EVERY JOURNEY COUNT</span><h2>For the curious.<br>For the conscious.</h2><p>Join a community inspired by beautiful places and better ways to explore them.</p></div></div>
+        <div class="auth-form-wrap">
+          <div class="auth-heading"><span class="eyebrow"><span></span> JOIN THE JOURNEY</span><h1>Create a demo account</h1><p>Choose an account type and a fictional alias. No personal details are needed.</p></div>
+          <form id="register-form" novalidate>
+            <fieldset class="role-field"><legend>I am joining as a</legend><div class="role-options"><label class="role-option"><input type="radio" name="role" value="traveller" checked><span><i class="fa-solid fa-compass" aria-hidden="true"></i><strong>Traveller</strong><small>Explore thoughtfully</small></span></label><label class="role-option"><input type="radio" name="role" value="provider"><span><i class="fa-solid fa-house-chimney" aria-hidden="true"></i><strong>Provider</strong><small>Share experiences</small></span></label></div></fieldset>
+            <div class="form-field"><label for="alias">Fictional demo alias</label><input id="alias" name="alias" type="text" autocomplete="off" placeholder="e.g. forest_explorer" required maxlength="20" aria-describedby="alias-hint alias-error"><small class="field-hint" id="alias-hint">3–20 letters, numbers, underscores or hyphens. Do not use personal information.</small><span class="field-error" id="alias-error"></span></div>
+            <div class="demo-notice registration-notice"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p>Your shared demo password is <strong id="role-password">traveller2026</strong>. It is public and the same for every account of this type. Never use a real password.</p></div>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <button type="submit" class="button button-primary button-full"><span class="button-label">Create account</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </form>
+          <p class="auth-switch">Already have a demo account? <a href="login.html" data-role-link="login.html">Sign in</a></p>
+          <div class="demo-notice"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p><strong>Prototype notice</strong><br>Your alias and role are stored only in this browser. This is not secure authentication.</p></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div data-site-footer></div><div data-notifications></div><div data-dialog-root></div>
+</body>
+</html>
